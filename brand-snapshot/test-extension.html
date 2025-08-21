@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎨 PalettePilot Test Page - Extension Testing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-family: 'Georgia', serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-family: 'Arial', sans-serif;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 3rem;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section h2 {
+            font-family: 'Helvetica', sans-serif;
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .color-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .primary { background-color: #3498db; }
+        .secondary { background-color: #e74c3c; }
+        .accent { background-color: #f39c12; }
+        .success { background-color: #27ae60; }
+        .warning { background-color: #f1c40f; }
+        .danger { background-color: #e67e22; }
+        .purple { background-color: #9b59b6; }
+        .teal { background-color: #1abc9c; }
+
+        .color-card .color-display {
+            height: 80px;
+        }
+
+        .color-card .color-info {
+            padding: 1rem;
+            background: white;
+            font-family: 'Courier New', monospace;
+        }
+
+        .color-card .color-name {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .typography {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #9b59b6;
+        }
+
+        .font-demo h1 {
+            font-family: 'Georgia', serif;
+            color: #8e44ad;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .font-demo h2 {
+            font-family: 'Arial', sans-serif;
+            color: #2980b9;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .font-demo h3 {
+            font-family: 'Times New Roman', serif;
+            color: #c0392b;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .font-demo p {
+            font-family: 'Helvetica', sans-serif;
+            color: #34495e;
+            margin-bottom: 1rem;
+        }
+
+        .font-demo .monospace {
+            font-family: 'Courier New', monospace;
+            background: #ecf0f1;
+            padding: 1rem;
+            border-radius: 4px;
+            color: #c0392b;
+            font-weight: 400;
+        }
+
+        .font-demo .sans-serif {
+            font-family: 'Verdana', sans-serif;
+            color: #16a085;
+            font-weight: 300;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Arial', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions {
+            background: #e8f5e8;
+            border: 1px solid #27ae60;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .instructions h3 {
+            font-family: 'Georgia', serif;
+            color: #27ae60;
+            margin-bottom: 1rem;
+        }
+
+        .instructions ol {
+            margin-left: 2rem;
+            font-family: 'Helvetica', sans-serif;
+        }
+
+        .instructions li {
+            margin-bottom: 0.5rem;
+        }
+
+        .troubleshooting {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .troubleshooting h3 {
+            color: #856404;
+            margin-bottom: 1rem;
+        }
+
+        .expected-results {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .expected-results h3 {
+            color: #0c5460;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .footer a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            animation: fadeIn 1s ease-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 1.5rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 PalettePilot Test Page</h1>
+            <p>A comprehensive test page for your Chrome extension</p>
+        </header>
+
+        <main class="content">
+            <div class="instructions">
+                <h3>📋 How to Test PalettePilot</h3>
+                <ol>
+                    <li><strong>Install the Extension:</strong> Make sure PalettePilot is installed and enabled in Chrome</li>
+                    <li><strong>Open This Page:</strong> You're already here! This page has lots of colors and fonts</li>
+                    <li><strong>Click the Extension:</strong> Click the PalettePilot icon in your browser toolbar</li>
+                    <li><strong>Wait for Analysis:</strong> The extension will analyze this page (1-3 seconds)</li>
+                    <li><strong>Check Results:</strong> You should see colors and fonts extracted from this page</li>
+                    <li><strong>Test Features:</strong> Try copying colors and exporting data</li>
+                </ol>
+            </div>
+
+            <div class="expected-results">
+                <h3>✅ Expected Results</h3>
+                <p><strong>Colors:</strong> Should detect 8+ colors including blues (#3498db), reds (#e74c3c), oranges (#f39c12), greens (#27ae60), yellows (#f1c40f), purples (#9b59b6), and more.</p>
+                <p><strong>Fonts:</strong> Should identify 6+ font families: Georgia (serif), Arial (sans-serif), Helvetica (sans-serif), Times New Roman (serif), Courier New (monospace), and Verdana (sans-serif).</p>
+            </div>
+
+            <section class="section">
+                <h2>🎨 Rich Color Palette</h2>
+                <p>This page contains multiple distinct colors for testing:</p>
+                
+                <div class="color-grid">
+                    <div class="color-card">
+                        <div class="color-display primary"></div>
+                        <div class="color-info">
+                            <div class="color-name">Primary Blue</div>
+                            <div class="color-code">#3498db</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display secondary"></div>
+                        <div class="color-info">
+                            <div class="color-name">Secondary Red</div>
+                            <div class="color-code">#e74c3c</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display accent"></div>
+                        <div class="color-info">
+                            <div class="color-name">Accent Orange</div>
+                            <div class="color-code">#f39c12</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display success"></div>
+                        <div class="color-info">
+                            <div class="color-name">Success Green</div>
+                            <div class="color-code">#27ae60</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display warning"></div>
+                        <div class="color-info">
+                            <div class="color-name">Warning Yellow</div>
+                            <div class="color-code">#f1c40f</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display danger"></div>
+                        <div class="color-info">
+                            <div class="color-name">Danger Orange</div>
+                            <div class="color-code">#e67e22</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display purple"></div>
+                        <div class="color-info">
+                            <div class="color-name">Purple</div>
+                            <div class="color-code">#9b59b6</div>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-display teal"></div>
+                        <div class="color-info">
+                            <div class="color-name">Teal</div>
+                            <div class="color-code">#1abc9c</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section typography">
+                <h2>✍️ Typography Showcase</h2>
+                <p>This page uses multiple font families for comprehensive testing:</p>
+                
+                <div class="font-demo">
+                    <h1>Georgia Serif Heading (700 weight)</h1>
+                    <h2>Arial Sans-serif Subheading (600 weight)</h2>
+                    <h3>Times New Roman Serif Title (500 weight)</h3>
+                    <p>Helvetica body text using normal weight. This paragraph demonstrates the primary reading font used throughout the page content for testing typography detection.</p>
+                    <p class="sans-serif">Verdana sans-serif text with lighter weight (300) for testing font variations and family detection capabilities.</p>
+                    <div class="monospace">Courier New monospace code block
+function testPalettePilot() {
+    console.log('Testing font detection...');
+    return 'success';
+}</div>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>🔘 Interactive Elements</h2>
+                <p>Buttons and links with different styling:</p>
+                
+                <div class="buttons">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                    <a href="#" class="btn btn-primary">Link Button</a>
+                </div>
+            </section>
+
+            <div class="troubleshooting">
+                <h3>🔧 Troubleshooting</h3>
+                <p><strong>If you see "Cannot analyze this page":</strong></p>
+                <ul>
+                    <li>Make sure you're not on a chrome:// page - use this test page instead</li>
+                    <li>Refresh this page and try again</li>
+                    <li>Go to chrome://extensions/ and reload the PalettePilot extension</li>
+                    <li>Try testing on github.com or google.com as well</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>🚀 Built for testing <a href="#">PalettePilot Chrome Extension</a></p>
+            <p>This page should provide rich testing data for color and font detection</p>
+        </footer>
+    </div>
+
+    <script>
+        // Add some JavaScript for dynamic content
+        console.log('PalettePilot test page loaded successfully');
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM fully loaded - ready for PalettePilot analysis');
+        });
+    </script>
+</body>
+</html>

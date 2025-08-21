@@ -1,0 +1,18 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="60" fill="#4F46E5" stroke="#6366F1" stroke-width="2"/>
+  
+  <!-- Paint palette shape -->
+  <path d="M32 64C32 46.3269 46.3269 32 64 32C81.6731 32 96 46.3269 96 64C96 72.8366 92.6274 80.7793 87.2426 86.1716C81.8579 91.564 74.4183 94.5 66 94.5H58C54.134 94.5 51 91.366 51 87.5V79C51 75.134 47.866 72 44 72C37.3726 72 32 66.6274 32 60V64Z" fill="white"/>
+  
+  <!-- Color dots on palette -->
+  <circle cx="52" cy="52" r="4" fill="#EF4444"/>
+  <circle cx="76" cy="52" r="4" fill="#10B981"/>
+  <circle cx="64" cy="42" r="4" fill="#F59E0B"/>
+  <circle cx="84" cy="66" r="4" fill="#8B5CF6"/>
+  <circle cx="70" cy="76" r="4" fill="#06B6D4"/>
+  
+  <!-- Paint brush -->
+  <rect x="72" y="85" width="3" height="12" rx="1.5" fill="#8B5A2B" transform="rotate(25 72 85)"/>
+  <ellipse cx="81" cy="79" rx="3" ry="6" fill="#C0C0C0" transform="rotate(25 81 79)"/>
+</svg>

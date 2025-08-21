@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Detection Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 40px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            font-family: "Georgia", "Times New Roman", serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        
+        h2 {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: #34495e;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #333333;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+        
+        .button {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-family: "Inter", system-ui, sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        
+        .custom-font {
+            font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+    </style>
+</head>
+<body>
+    <h1>Font Detection Test Page</h1>
+    
+    <h2>About This Test</h2>
+    <p>This page is designed to test the PalettePilot extension's font detection capabilities. It uses several different fonts to create a typical font pairing scenario.</p>
+    
+    <div class="card">
+        <h2>Font Pairing Example</h2>
+        <p>The main heading uses <strong>Georgia</strong> (serif font) for a classic, readable appearance. Body text also uses Georgia for consistency and readability.</p>
+        
+        <p>Secondary headings use <strong>Helvetica Neue</strong> (sans-serif) to create contrast while maintaining a modern look.</p>
+        
+        <div class="custom-font">This text uses SF Pro Display, Apple's system font, which should be detected as a custom font family.</div>
+        
+        <button class="button">Interactive Element (Inter font)</button>
+        
+        <p class="highlight">This highlighted text should be detected for both font and color analysis.</p>
+    </div>
+    
+    <h2>Expected Detection Results</h2>
+    <p><strong>Heading Font:</strong> Georgia or Helvetica Neue (depending on which has higher importance score)</p>
+    <p><strong>Body Font:</strong> Georgia (due to high importance and serif preference)</p>
+    <p><strong>Colors:</strong> Various background and text colors including #2c3e50, #e74c3c, #3498db, etc.</p>
+    
+    <div class="card">
+        <h2>Instructions</h2>
+        <p>1. Load this page in your browser</p>
+        <p>2. Click the PalettePilot extension icon</p>
+        <p>3. Verify that fonts are properly detected and displayed</p>
+        <p>4. Check that colors are accurately captured</p>
+    </div>
+</body>
+</html>

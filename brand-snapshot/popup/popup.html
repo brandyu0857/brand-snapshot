@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Snapshot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- Loading State -->
+    <div id="loading-state" class="state-container">
+      <div class="header">
+        <div class="app-title">
+          <div class="app-icon">🎨</div>
+          <span>Brand Snapshot</span>
+        </div>
+      </div>
+      
+      <div class="loading-content">
+        <div class="loading-spinner"></div>
+        <h2>Analyzing page...</h2>
+        <p>Extracting colors and fonts from this webpage</p>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="error-state" class="state-container hidden">
+      <div class="header">
+        <div class="app-title">
+          <div class="app-icon">🎨</div>
+          <span>Brand Snapshot</span>
+        </div>
+      </div>
+      
+      <div class="error-content">
+        <div class="error-icon">⚠️</div>
+        <h2>Cannot analyze this page</h2>
+        <p id="error-message">PalettePilot works on regular websites, but not on browser pages like chrome:// or file:// URLs.</p>
+        <button id="retry-btn" class="btn btn-primary">Try Again</button>
+      </div>
+    </div>
+
+    <!-- Success State -->
+    <div id="success-state" class="state-container hidden">
+      <div class="header">
+        <div class="page-info">
+          <img id="page-favicon" class="favicon" src="" alt="" />
+          <div class="page-details">
+            <h1 id="page-title" class="page-title">Page Title</h1>
+            <p id="page-url" class="page-url">example.com</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="generate-report" class="btn btn-outline">Generate Brand Report</button>
+        </div>
+      </div>
+
+      <!-- Logo Section -->
+
+
+      <!-- Divider -->
+      <div class="divider"></div>
+
+      <div class="content">
+        <!-- Font Pairing Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2>Font Pairing</h2>
+            <span id="font-count" class="count-badge">No pairing</span>
+          </div>
+          <div id="font-list" class="font-list">
+            <!-- Font cards will be inserted here -->
+          </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        <!-- Color Palette Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2>Color Palette</h2>
+            <span id="color-count" class="count-badge">0 colors</span>
+          </div>
+          <div id="color-grid" class="color-grid">
+            <!-- Color swatches will be inserted here -->
+          </div>
+        </section>
+
+        <!-- Divider -->
+        <div class="divider"></div>
+
+        
+
+        <!-- Screenshot Section -->
+        <section class="section">
+          <div class="section-header">
+            <h2>Page Screenshot</h2>
+          </div>
+          <div class="screenshot-controls">
+            <div id="screenshot-preview" class="screenshot-preview hidden">
+              <img id="screenshot-image" class="screenshot-image" alt="Page screenshot" />
+              <div class="screenshot-overlay">
+                <button id="copy-screenshot" class="btn btn-outline">Copy Image</button>
+                <button id="download-screenshot" class="btn btn-outline">Download</button>
+              </div>
+            </div>
+            <!-- Screenshot Actions -->
+            <div class="section screenshot-actions-section">
+              <div class="screenshot-actions">
+                <button id="copy-full" class="btn btn-primary">Copy Full-Screen Image</button>
+                <button id="download-full" class="btn btn-outline">Download</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden">
+    <span class="toast-icon">✓</span>
+    <span id="toast-message">Copied!</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

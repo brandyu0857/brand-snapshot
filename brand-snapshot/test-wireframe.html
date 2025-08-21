@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Website for Wireframe Generation</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+        }
+        
+        /* Header */
+        header {
+            background-color: #ffffff;
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #333333;
+        }
+        
+        nav {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: #666666;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background-color: #4a90e2;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            background-color: #ffffff;
+            color: #4a90e2;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 2rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background-color: #ffffff;
+            padding: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar h3 {
+            color: #333333;
+            margin-bottom: 1rem;
+        }
+        
+        .filter-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .card h3 {
+            color: #333333;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card p {
+            color: #666666;
+            line-height: 1.5;
+        }
+        
+        .card-image {
+            width: 100%;
+            height: 150px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #333333;
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        
+        footer a {
+            color: #ffffff;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">TestBrand</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Our Platform</h1>
+        <p>Discover amazing features and services that will transform your experience</p>
+        <button class="btn">Get Started</button>
+    </section>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <h3>Filters</h3>
+            <div class="filter-item">
+                <input type="checkbox" id="filter1">
+                <label for="filter1">Category 1</label>
+            </div>
+            <div class="filter-item">
+                <input type="checkbox" id="filter2">
+                <label for="filter2">Category 2</label>
+            </div>
+            <div class="filter-item">
+                <input type="checkbox" id="filter3">
+                <label for="filter3">Category 3</label>
+            </div>
+        </aside>
+        
+        <!-- Content Grid -->
+        <main class="content-grid">
+            <article class="card">
+                <div class="card-image"></div>
+                <h3>Feature One</h3>
+                <p>This is a description of the first feature. It provides valuable information about what this feature offers.</p>
+            </article>
+            
+            <article class="card">
+                <div class="card-image"></div>
+                <h3>Feature Two</h3>
+                <p>This is a description of the second feature. It explains the benefits and capabilities of this feature.</p>
+            </article>
+            
+            <article class="card">
+                <div class="card-image"></div>
+                <h3>Feature Three</h3>
+                <p>This is a description of the third feature. It highlights the unique aspects and advantages.</p>
+            </article>
+            
+            <article class="card">
+                <div class="card-image"></div>
+                <h3>Feature Four</h3>
+                <p>This is a description of the fourth feature. It showcases the innovative solutions provided.</p>
+            </article>
+        </main>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div>
+            <a href="#privacy">Privacy Policy</a>
+            <a href="#terms">Terms of Service</a>
+            <a href="#contact">Contact Us</a>
+        </div>
+        <p>&copy; 2024 TestBrand. All rights reserved.</p>
+    </footer>
+</body>
+</html> 

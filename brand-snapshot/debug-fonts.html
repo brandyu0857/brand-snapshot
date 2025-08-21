@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Debug Helper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .debug-output {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        
+        button:hover {
+            background: #0056b3;
+        }
+        
+        .heading-test {
+            font-family: "Airbnb Cereal VF", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 32px;
+            font-weight: 600;
+            margin: 20px 0;
+        }
+        
+        .sample-elements > * {
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Font Detection Debug Helper</h1>
+    
+    <p>This tool helps debug font detection issues. Click the buttons below to analyze different aspects of font usage on this page.</p>
+    
+    <button onclick="analyzeAllFonts()">Analyze All Fonts</button>
+    <button onclick="analyzeHeadings()">Analyze Headings Only</button>
+    <button onclick="clearOutput()">Clear Output</button>
+    
+    <div class="sample-elements">
+        <h1 style="font-family: 'Airbnb Cereal VF', sans-serif;">Airbnb Cereal VF Heading (h1)</h1>
+        <h2 style="font-family: Georgia, serif;">Georgia Heading (h2)</h2>
+        <h3 style="font-family: Helvetica, Arial, sans-serif;">Helvetica Heading (h3)</h3>
+        <p style="font-family: 'Times New Roman', serif;">Times New Roman Body Text</p>
+        <p style="font-family: Arial, sans-serif;">Arial Body Text</p>
+        <div class="heading-test">Airbnb Cereal VF Test Element</div>
+    </div>
+    
+    <div id="output" class="debug-output">Debug output will appear here...</div>
+    
+    <script>
+        function analyzeAllFonts() {
+            const output = document.getElementById('output');
+            let result = 'FONT ANALYSIS RESULTS:\n\n';
+            
+            const elements = document.querySelectorAll('*');
+            const fontMap = new Map();
+            
+            elements.forEach((element, index) => {
+                try {
+                    const style = window.getComputedStyle(element);
+                    const fontFamily = style.getPropertyValue('font-family');
+                    const fontSize = style.getPropertyValue('font-size');
+                    const fontWeight = style.getPropertyValue('font-weight');
+                    const textContent = element.textContent?.trim();
+                    
+                    if (fontFamily && textContent && textContent.length > 0) {
+                        const key = `${fontFamily}-${fontWeight}`;
+                        
+                        if (!fontMap.has(key)) {
+                            fontMap.set(key, {
+                                fontFamily,
+                                fontWeight,
+                                fontSize,
+                                elements: [],
+                                textLength: 0,
+                                count: 0
+                            });
+                        }
+                        
+                        const fontData = fontMap.get(key);
+                        fontData.elements.push(element.tagName.toLowerCase());
+                        fontData.textLength += textContent.length;
+                        fontData.count++;
+                    }
+                } catch (e) {
+                    // Skip problematic elements
+                }
+            });
+            
+            result += 'DETECTED FONTS (sorted by usage):\n';
+            Array.from(fontMap.entries())
+                .sort(([,a], [,b]) => b.count - a.count)
+                .forEach(([key, data]) => {
+                    result += `\nFont: ${data.fontFamily}\n`;
+                    result += `Weight: ${data.fontWeight}\n`;
+                    result += `Elements: ${[...new Set(data.elements)].join(', ')}\n`;
+                    result += `Usage Count: ${data.count}\n`;
+                    result += `Total Text Length: ${data.textLength}\n`;
+                    result += '---\n';
+                });
+            
+            output.textContent = result;
+        }
+        
+        function analyzeHeadings() {
+            const output = document.getElementById('output');
+            let result = 'HEADING ANALYSIS:\n\n';
+            
+            const headings = document.querySelectorAll('h1, h2, h3, h4, h5, h6');
+            
+            headings.forEach((heading, index) => {
+                const style = window.getComputedStyle(heading);
+                const fontFamily = style.getPropertyValue('font-family');
+                const fontSize = style.getPropertyValue('font-size');
+                const fontWeight = style.getPropertyValue('font-weight');
+                const textContent = heading.textContent?.trim();
+                
+                result += `${heading.tagName}: "${textContent}"\n`;
+                result += `Font Family: ${fontFamily}\n`;
+                result += `Font Size: ${fontSize}\n`;
+                result += `Font Weight: ${fontWeight}\n`;
+                result += '---\n';
+            });
+            
+            output.textContent = result;
+        }
+        
+        function clearOutput() {
+            document.getElementById('output').textContent = 'Debug output will appear here...';
+        }
+        
+        // Auto-analyze on page load
+        window.addEventListener('load', () => {
+            setTimeout(analyzeAllFonts, 1000);
+        });
+    </script>
+</body>
+</html>
